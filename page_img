@@ -1,0 +1,9 @@
+#/usr/bin/env bash
+img=$1
+new=`basename $img`
+
+magick $img -auto-orient -resize 900x900 $new
+# scp $new knihovna-new:/home/hoftich/nginx/html/img/
+cp $new src/img/
+rm $new
+echo /img/$new
